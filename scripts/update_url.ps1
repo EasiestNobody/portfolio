@@ -1,0 +1,1 @@
+$url = Read-Host "https://plots-spare-strictly-tan.trycloudflare.com/Capstone_LOS_Web/landingpage.html"; $content = "const capstoneUrlConfig = { cloudflareUrl: `"$url`", localUrl: `"/Capstone_LOS_Web/`" };"; Set-Content -Path "..\js\config.js" -Value $content; Write-Host "URL successfully updated to: $url"

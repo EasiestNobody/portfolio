@@ -35,15 +35,17 @@
 
   // Toggle chat panel
   chatToggle.addEventListener('click', () => {
-    chatPanel.hidden = !chatPanel.hidden;
-    if (!chatPanel.hidden) {
+    if (chatPanel.hasAttribute('hidden')) {
+      chatPanel.removeAttribute('hidden');
       chatInput.focus();
+    } else {
+      chatPanel.setAttribute('hidden', '');
     }
   });
 
   // Close button
   chatClose.addEventListener('click', () => {
-    chatPanel.hidden = true;
+    chatPanel.setAttribute('hidden', '');
   });
 
   // Send message
@@ -71,8 +73,9 @@
     const msgDiv = document.createElement('div');
     msgDiv.className = `chat-msg ${type}`;
     
-    // Support markdown-like bold
-    const formattedText = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    // Support markdown-like bold and line breaks
+    let formattedText = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    formattedText = formattedText.replace(/\n/g, '<br>');
     msgDiv.innerHTML = formattedText;
     
     const timeDiv = document.createElement('div');
@@ -156,8 +159,8 @@
 
   // Escape key closes panel
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !chatPanel.hidden) {
-      chatPanel.hidden = true;
+    if (e.key === 'Escape' && !chatPanel.hasAttribute('hidden')) {
+      chatPanel.setAttribute('hidden', '');
     }
   });
 })();

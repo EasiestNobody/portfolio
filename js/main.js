@@ -54,6 +54,65 @@
     });
   });
 
+  // Expand / Collapse Projects
+  const expandBtn = document.getElementById('expandProjectsBtn');
+  if (expandBtn) {
+    expandBtn.addEventListener('click', () => {
+      const hiddenProjects = document.querySelectorAll('.hidden-project');
+      const isExpanded = expandBtn.classList.contains('expanded');
+      
+      if (!isExpanded) {
+        hiddenProjects.forEach(project => {
+          project.style.display = 'block';
+          // Trigger reflow for transition if there are animate classes
+          setTimeout(() => {
+            project.style.opacity = '1';
+            project.style.transform = 'translateY(0)';
+          }, 10);
+        });
+        expandBtn.innerHTML = 'Show Less Projects <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left:5px;"><polyline points="18 15 12 9 6 15"></polyline></svg>';
+        expandBtn.classList.add('expanded');
+      } else {
+        hiddenProjects.forEach(project => {
+          project.style.display = 'none';
+        });
+        expandBtn.innerHTML = 'Expand All Projects <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left:5px;"><polyline points="6 9 12 15 18 9"></polyline></svg>';
+        expandBtn.classList.remove('expanded');
+        
+        // Scroll back up to the projects section
+        const target = document.getElementById('projects');
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    });
+  }
+
+  // Lightbox functionality for gallery
+  const lightboxModal = document.getElementById('lightboxModal');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxClose = document.getElementById('lightboxClose');
+
+  if (lightboxModal && lightboxImg && lightboxClose) {
+    document.querySelectorAll('.gallery-item img, .profile-photo').forEach(img => {
+      img.style.cursor = 'pointer';
+      img.addEventListener('click', () => {
+        lightboxModal.classList.add('show');
+        lightboxImg.src = img.src;
+      });
+    });
+
+    lightboxClose.addEventListener('click', () => {
+      lightboxModal.classList.remove('show');
+    });
+
+    lightboxModal.addEventListener('click', (e) => {
+      if (e.target === lightboxModal) {
+        lightboxModal.classList.remove('show');
+      }
+    });
+  }
+
   // Console signature
   console.log(
     '%c👋 Hey! You found my portfolio code!',
