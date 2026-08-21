@@ -18,14 +18,14 @@
       "Hello! I'm Clark. Happy to chat with you.",
       "Welcome to my portfolio. Feel free to ask me anything."
     ],
-    about: "I'm Clark Derick Tablac, a Grade 12 ICT\u2013Programming student at Baguio College of Technology (BCT) in Baguio City, Philippines. I specialize in leadership and earned 1st Honor in Grade 11 and the Best in Programming award at BCT. I have hands-on experience with C#, Java, JavaScript, HTML, CSS, and SQL, with a strong foundation in problem-solving and project management.",
+    about: "I'm Clark Derick Tablac, a Computer Science freshman at the University of the Cordilleras (UC) in Baguio City, Philippines. I graduated with High Honors and ranked Top 10 schoolwide from Baguio College of Technology (BCT) under the ICT–Programming strand in June 2026. I specialize in leadership, web development, and software engineering.",
     skills: "My tech stack includes HTML, CSS, Java, and C# at a management level. At entry level, I work with JavaScript, PHP, and SQL. I use tools like VS Code, GitHub, XAMPP, Figma, and Project Management. I\'m currently learning React, Node.js, API Integration, AI Integration, Responsive Web Design, and Python.",
-    projects: "Here are some of my recent projects:\n\n- **School Web System** \u2014 A platform for managing student records built with PHP & MySQL.\n- **WellnessHub** \u2014 An AI-powered wellness assessment application.\n- **Portfolio Website** \u2014 This very website you're browsing.\n- **Calculator App** \u2014 A functional calculator that strengthened my programming foundations.",
-    contact: "You can reach me at clarkderick99@gmail.com or clarkderick101@gmail.com. I\u2019m based in Baguio City and always open to collaboration and learning opportunities. My LinkedIn is at linkedin.com/in/clark-derick-tablac-96ba3a375.",
-    education: "I\u2019m currently completing Grade 12 under the ICT\u2013Programming strand at Baguio College of Technology (BCT) in Baguio City, Philippines. I earned 1st Honor in Grade 11 and the Best in Programming award. I have maintained the Top 1 ranking since Grade 11.",
-    goals: "My goals are to grow a strong career in IT and software development, improve my skills, contribute to impactful projects, and develop my leadership capabilities. I also aim to explore freelancing in Web Design & Development, IT Consulting, and Technical Writing on platforms like Upwork.",
-    experience: "I'm currently in Grade 12 ICT\u2013Programming at BCT (2025). I earned 1st Honor in Grade 11 and the Best in Programming award \u2014 a streak of Top 1 I maintain through discipline and passion. My projects include a School Web System, WellnessHub (AI-powered), and a Calculator App. I also offer freelance services in Web Development, IT Consulting, and Technical Writing.",
-    services: "I offer freelance services including: Web Design & Development, IT Consulting, Technical Writing, Ghostwriting, Copywriting, and UX Writing. Feel free to reach out at clarkderick99@gmail.com or clarkderick101@gmail.com.",
+    projects: "Here are some of my recent projects:\n\n- **Retro Social** \u2014 A social website combining features of Reddit, Facebook, and SpaceHey (PHP & MySQL).\n- **WellnessHub** \u2014 An AI-powered wellness assessment application.\n- **Interactive Birthday Tribute** \u2014 A personalized live video experience featuring an interactive UI.\n- **CPAR Digital Portfolio** \u2014 A premium digital portfolio with interactive journey elements.",
+    contact: "You can reach me at clarkderick99@gmail.com. I\u2019m based in Baguio City and always open to collaboration and learning opportunities. My LinkedIn is at linkedin.com/in/clark-derick-tablac-96ba3a375.",
+    education: "I am currently enrolled as a Computer Science freshman at the University of the Cordilleras (UC). Prior to college, I graduated on June 03, 2026 from Baguio College of Technology (BCT) under the ICT–Programming strand with High Honors, ranked Top 10 in the whole school, and was awarded Best in Work Immersion and TVL-Awardee.",
+    goals: "My goals are to grow a strong career in IT and software development, improve my skills, contribute to impactful projects, and develop my leadership capabilities. I also aim to explore freelancing in Web Design & Development, IT Consulting, and Technical Writing.",
+    experience: "I'm a Computer Science freshman at University of the Cordilleras (2026–Present). I completed my SHS ICT–Programming education at BCT, graduating with High Honors, Top 10 schoolwide, Best in Work Immersion, and TVL-Awardee honors. My projects include School Web Systems, WellnessHub (AI-powered), Retro Social, and other web applications. I also offer freelance services in Web Development, IT Consulting, and Technical Writing.",
+    services: "I offer freelance services including: Web Design & Development, IT Consulting, Technical Writing, Ghostwriting, Copywriting, and UX Writing. Feel free to reach out at clarkderick99@gmail.com.",
     default: [
       "That's a great question. You can ask me about my skills, projects, education, or goals.",
       "I'm not sure I understand. Try asking about my tech stack, projects, background, or contact info.",
@@ -101,12 +101,12 @@
     }
 
     // Leadership / Ranking / Awards
-    if (/leader|rank|top 1|top one|first|honor|award|achiev|medal|recognition|best in/.test(lower)) {
-      return "I earned 1st Honor in Grade 11 and the Best in Programming award at Baguio College of Technology. I have maintained the Top 1 ranking in ICT\u2013Programming since Grade 11 and specialize in leadership \u2014 one of my strongest non-technical skills.";
+    if (/leader|rank|top 1|top 10|first|honor|award|achiev|medal|recognition|immersion|tvl|best in/.test(lower)) {
+      return "I graduated with High Honors and Top 10 in the entire school at Baguio College of Technology (ICT Strand, June 2026), earning special awards including Best in Work Immersion and TVL-Awardee. I also hold awards in Best in Programming and Leadership Excellence, and I am currently studying Computer Science at the University of the Cordilleras.";
     }
 
     // School / Location
-    if (/school|bct|baguio|college|location|from|where|city/.test(lower)) {
+    if (/school|bct|uc|cordilleras|baguio|college|university|location|from|where|city/.test(lower)) {
       return knowledge.education;
     }
 
